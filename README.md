@@ -58,6 +58,7 @@ Press `Ctrl+C` to stop. Failures are printed in red and the loop keeps going, so
 | `-i, --interval <time>` | `10` (minutes) | Time between pings. Accepts `90s`, `1h`, `500ms`, or a bare number of minutes. |
 | `-t, --timeout <time>` | `30s` | Per-request timeout. |
 | `-p, --path <path>` | the URL's own path | Path to request, e.g. `/health`. |
+| `-b, --background` | off | Detach and keep running after the terminal closes, logging to `~/.keepalive-render/`. |
 | `--once` | off | Ping once and exit: `0` on success, `1` on failure. |
 | `-q, --quiet` | off | Only print failures. |
 | `-v, --version` | | Print the version. |
@@ -79,9 +80,28 @@ keepalive-render myapp --once --quiet && echo "awake"
 keepalive-render api --quiet & keepalive-render web --quiet &
 ```
 
-## Keeping it running
+## Running it in the background
 
-The monitor stops when the terminal closes. To keep it alive on a machine or server:
+`--background` detaches the monitor: it keeps running after you close the terminal and never holds your shell.
+
+```bash
+keepalive-render myapp --background
+```
+
+```
+Running in the background (pid 48213).
+
+  log   ~/.keepalive-render/myapp.onrender.com.log
+  stop  kill 48213
+
+Watch it with:  tail -f ~/.keepalive-render/myapp.onrender.com.log
+```
+
+Starting it twice for the same app is safe — the second run reports the PID that is already running instead of starting another monitor.
+
+## Keeping it running across reboots
+
+Background mode survives closing the terminal but not a reboot. To bring it back automatically:
 
 ```bash
 # pm2 (recommended)

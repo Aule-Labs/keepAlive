@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs'
 import { HELP, UsageError, parseArgs, resolveTarget } from '../lib/args.js'
+import { startBackground, shortenPath } from '../lib/background.js'
 import { monitor } from '../lib/cli.js'
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
@@ -43,6 +44,25 @@ async function main() {
       return 2
     }
     throw err
+  }
+
+  if (opts.background && !opts.once) {
+    const args = process.argv.slice(2).filter((arg) => arg !== '--background' && arg !== '-b')
+    const result = startBackground(args, target)
+    const log = shortenPath(result.paths.log)
+
+    if (result.alreadyRunning) {
+      console.log(`Already running in the background (pid ${result.pid}).`)
+    } else {
+      console.log(`Running in the background (pid ${result.pid}).`)
+    }
+
+    console.log(`
+  log   ${log}
+  stop  kill ${result.pid}
+
+Watch it with:  tail -f ${log}`)
+    return 0
   }
 
   return monitor(opts, target, pkg.version)
