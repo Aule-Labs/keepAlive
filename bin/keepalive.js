@@ -78,9 +78,19 @@ async function main() {
     return monitor(opts, target, pkg.version)
   }
 
-  // Detached by default: the terminal stays free.
-  const flags = ['--background', '-b', '--foreground', '-f']
-  const args = [...process.argv.slice(2).filter((arg) => !flags.includes(arg)), '--foreground']
+  // Detached by default: the terminal stays free. The child gets the resolved
+  // target explicitly, since it has no TTY to prompt on and no argv of its own.
+  const args = [
+    target.toString(),
+    '--foreground',
+    '--every',
+    `${opts.intervalMs}ms`,
+    '--timeout',
+    `${opts.timeoutMs}ms`,
+  ]
+  if (opts.path) args.push('--path', opts.path)
+  if (opts.quiet) args.push('--quiet')
+
   const result = startBackground(args, target)
   const log = shortenPath(result.paths.log)
 
