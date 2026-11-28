@@ -13,14 +13,11 @@ npx keepalive-render
 It asks one question, then gets out of your way:
 
 ```
-Which Render app should I keep awake? myapp.onrender.com
+Render app URL: myapp.onrender.com
 
-Running in the background (pid 48213).
+Running in the background.
 
-  log   ~/.keepalive-render/myapp.onrender.com.log
-  stop  kill 48213
-
-Watch it with:  tail -f ~/.keepalive-render/myapp.onrender.com.log
+To watch it:  tail -f ~/.keepalive-render/myapp.onrender.com.log
 ```
 
 That is the whole workflow. The monitor runs detached, so the terminal is free and the pings continue after you close it.

@@ -1,6 +1,6 @@
 {
   "name": "keepalive-render",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Keep free-tier Render services awake by pinging any .onrender.com URL every 10 minutes.",
   "type": "module",
   "bin": {

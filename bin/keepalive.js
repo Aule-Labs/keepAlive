@@ -11,7 +11,7 @@ async function askForApp() {
   const rl = createInterface({ input: process.stdin, output: process.stdout })
   try {
     for (;;) {
-      const answer = (await rl.question('Which Render app should I keep awake? ')).trim()
+      const answer = (await rl.question('Render app URL: ')).trim()
       if (!answer) return null
       try {
         return resolveTarget(answer)
@@ -96,11 +96,11 @@ async function main() {
 
   console.log(
     result.alreadyRunning
-      ? `Already running in the background (pid ${result.pid}).`
-      : `Running in the background (pid ${result.pid}).`,
+      ? 'Already running in the background.'
+      : 'Running in the background.',
   )
 
-  console.log(`\n  log   ${log}\n  stop  kill ${result.pid}\n\nWatch it with:  tail -f ${log}`)
+  console.log(`\nTo watch it:  tail -f ${log}`)
   return 0
 }
 
