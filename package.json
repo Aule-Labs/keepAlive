@@ -1,0 +1,43 @@
+{
+  "name": "keepalive-render",
+  "version": "1.0.0",
+  "description": "Keep free-tier Render services awake by pinging any .onrender.com URL every 10 minutes.",
+  "type": "module",
+  "bin": {
+    "keepalive-render": "bin/keepalive.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bin/keepalive.js"
+  },
+  "keywords": [
+    "render",
+    "render.com",
+    "onrender",
+    "keepalive",
+    "keep-alive",
+    "ping",
+    "free-tier",
+    "spin-down",
+    "cli",
+    "uptime"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aule-Labs/keepAlive.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Aule-Labs/keepAlive/issues"
+  },
+  "homepage": "https://github.com/Aule-Labs/keepAlive#readme",
+  "author": "Aule Labs",
+  "license": "MIT"
+}
